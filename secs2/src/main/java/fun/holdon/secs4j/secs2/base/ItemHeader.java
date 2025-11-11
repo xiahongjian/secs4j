@@ -1,11 +1,11 @@
-package fun.holdon.secs4j.secs2;
+package fun.holdon.secs4j.secs2.base;
 
-import lombok.Getter;
+import fun.holdon.secs4j.secs2.exception.Secs2ErrorFormatException;
+import fun.holdon.secs4j.secs2.utils.NumberUtils;
 
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 
-@Getter
 public class ItemHeader implements ToBytesAbility, WriteToByteBufferAbility {
     private FormatByte formatByte;
     private LengthBytes lengthBytes;
@@ -32,7 +32,7 @@ public class ItemHeader implements ToBytesAbility, WriteToByteBufferAbility {
     }
 
     public ItemHeader(FormatCode formatCode, int itemBodyLength) {
-        this.formatByte = new FormatByte(formatCode, getNumberOfLengthByte(itemBodyLength));
+        this.formatByte = new FormatByte(formatCode, (byte) NumberUtils.numberOfByte(itemBodyLength));
         this.lengthBytes = new LengthBytes(itemBodyLength);
     }
 
@@ -40,34 +40,17 @@ public class ItemHeader implements ToBytesAbility, WriteToByteBufferAbility {
         if (buffer == null || buffer.remaining() == 0) {
             throw new IllegalArgumentException();
         }
+        if (!buffer.hasRemaining()) {
+            throw new Secs2ErrorFormatException("The given buffer is empty");
+        }
         // 读取format byte
         this.formatByte = new FormatByte(buffer.get());
         if (this.formatByte.getNumberOfLengthBytes() > buffer.remaining()) {
-            throw new IllegalArgumentException("The number of length bytes in the format byte doesn't match the provided parameter");
+            throw new Secs2ErrorFormatException("The number of length bytes in the format byte doesn't match the provided parameter");
         }
         byte[] lengthBytes = new byte[this.formatByte.getNumberOfLengthBytes()];
         buffer.get(lengthBytes);
         this.lengthBytes = new LengthBytes(lengthBytes);
-    }
-
-    /**
-     * 根据item body长度值获取no. of length bytes的值
-     * @param itemBodyLength
-     * @return
-     */
-    private byte getNumberOfLengthByte(int itemBodyLength) {
-        if (itemBodyLength > 0xffffff) {
-            throw new IllegalArgumentException("item body byte length should be less than 0xffffff");
-        }
-        if (itemBodyLength > 0x00ffff) {
-            return 3;
-        } else if (itemBodyLength > 0x0000ff) {
-            return 2;
-        } else if (itemBodyLength > 0) {
-            return 1;
-        } else {
-            return 0;
-        }
     }
 
     @Override
@@ -88,5 +71,21 @@ public class ItemHeader implements ToBytesAbility, WriteToByteBufferAbility {
 
     public int getItemBodyLength() {
         return lengthBytes.getItemBodyLength();
+    }
+
+    public FormatByte getFormatByte() {
+        return formatByte;
+    }
+
+    public LengthBytes getLengthBytes() {
+        return lengthBytes;
+    }
+
+    public int length() {
+        return 1 + getFormatByte().getNumberOfLengthBytes();
+    }
+
+    public int getByteCount() {
+        return 1 + formatByte.getNumberOfLengthBytes();
     }
 }

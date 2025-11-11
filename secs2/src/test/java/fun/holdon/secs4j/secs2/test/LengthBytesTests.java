@@ -1,6 +1,6 @@
 package fun.holdon.secs4j.secs2.test;
 
-import fun.holdon.secs4j.secs2.LengthBytes;
+import fun.holdon.secs4j.secs2.base.LengthBytes;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

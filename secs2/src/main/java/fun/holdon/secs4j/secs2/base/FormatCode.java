@@ -1,7 +1,7 @@
-package fun.holdon.secs4j.secs2;
+package fun.holdon.secs4j.secs2.base;
 
 public enum FormatCode {
-    LIST((byte)  0x00, -1, "L"),
+    LIST((byte)  0x00, 1, "L"),
     // 0010 0000
     BINARY((byte) 0x20, 1, "B"),
     BOOLEAN((byte) 0x24, 1, "BOOLEAN"),
@@ -21,8 +21,17 @@ public enum FormatCode {
     UNDEFINED((byte) 0xFF,  -1, "UNDEFINED"),
     ;
 
+    /**
+     * 格式值
+     */
     private byte value;
+    /**
+     * 此种格式数据的字节数
+     */
     private int size;
+    /**
+     * SML表示符号
+     */
     private String notation;
     FormatCode(byte value, int size, String notation) {
         this.value = value;

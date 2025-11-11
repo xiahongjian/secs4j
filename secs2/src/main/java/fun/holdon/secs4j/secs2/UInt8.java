@@ -1,8 +1,14 @@
 package fun.holdon.secs4j.secs2;
 
+import fun.holdon.secs4j.secs2.base.AbstractItem;
+import fun.holdon.secs4j.secs2.base.FormatCode;
+
 import java.math.BigInteger;
 import java.nio.ByteBuffer;
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class UInt8 extends AbstractItem<BigInteger> {
@@ -24,19 +30,14 @@ public class UInt8 extends AbstractItem<BigInteger> {
     }
 
     public UInt8(byte[] bytes) {
-        super(bytes);
+        super(FormatCode.UINT8, bytes);
     }
 
     @Override
-    public List<BigInteger> readFrom(ByteBuffer buffer) {
-        List<BigInteger> values = new ArrayList<>();
+    protected BigInteger readValueFrom(ByteBuffer buffer) {
         byte[] bytes = new byte[8];
-        while (buffer.remaining() > 0) {
-            buffer.get(bytes);
-            BigInteger value = new BigInteger(1, bytes);
-            values.add(value);
-        }
-        return values;
+        buffer.get(bytes);
+        return new BigInteger(1, bytes);
     }
 
     @Override

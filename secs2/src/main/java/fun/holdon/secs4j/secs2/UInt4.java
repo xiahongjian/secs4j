@@ -1,5 +1,8 @@
 package fun.holdon.secs4j.secs2;
 
+import fun.holdon.secs4j.secs2.base.AbstractItem;
+import fun.holdon.secs4j.secs2.base.FormatCode;
+
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -13,7 +16,7 @@ public class UInt4 extends AbstractItem<Long> {
     }
 
     public UInt4(byte[] bytes) {
-        super(bytes);
+        super(FormatCode.UINT4, bytes);
     }
 
     public UInt4(List<Long> values) {
@@ -30,18 +33,14 @@ public class UInt4 extends AbstractItem<Long> {
     }
 
     @Override
-    public List<Long> readFrom(ByteBuffer buffer) {
-        List<Long> values = new ArrayList<>();
+    protected Long readValueFrom(ByteBuffer buffer) {
         byte[] bytes = new byte[4];
-        while (buffer.hasRemaining()) {
-            buffer.get(bytes);
-            long v = bytes[0] << 24;
-            v |= bytes[1] << 16;
-            v |= bytes[2] << 8;
-            v |= bytes[3];
-            values.add(v);
-        }
-        return values;
+        buffer.get(bytes);
+        long v = bytes[0] << 24;
+        v |= bytes[1] << 16;
+        v |= bytes[2] << 8;
+        v |= bytes[3];
+        return v;
     }
 
     @Override

@@ -1,7 +1,7 @@
 package fun.holdon.secs4j.secs2.test;
 
-import fun.holdon.secs4j.secs2.FormatByte;
-import fun.holdon.secs4j.secs2.FormatCode;
+import fun.holdon.secs4j.secs2.base.FormatByte;
+import fun.holdon.secs4j.secs2.base.FormatCode;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
