@@ -13,18 +13,13 @@ import java.util.stream.Collectors;
 public class LIST extends AbstractItem<Item<?>> {
 
     public LIST(List<Item<?>> values) {
-        super(FormatCode.LIST);
-        assertItemCount(values);
-        this.values = values == null ? Collections.emptyList() : values;
+        super(FormatCode.LIST, values);
+        assertItemCount(this.values);
     }
 
     public LIST(Item<?>... items) {
-        super(FormatCode.LIST);
-        List<Item<?>> list = items == null || items.length == 0
-                ? Collections.emptyList()
-                : Arrays.stream(items).collect(Collectors.toList());
-        assertItemCount(list);
-        this.values = list;
+        super(FormatCode.LIST, items);
+        assertItemCount(this.values);
     }
 
     private void assertItemCount(List<Item<?>> values) {
@@ -35,7 +30,7 @@ public class LIST extends AbstractItem<Item<?>> {
 
     @Override
     public int length() {
-        int result = header().length() + 1;
+        int result = header().length();
         for (Item<?> value : getValues()) {
             result += value.length();
         }
@@ -46,8 +41,6 @@ public class LIST extends AbstractItem<Item<?>> {
     protected Item<?> readValueFrom(ByteBuffer buffer) {
         throw new UnsupportedOperationException("LIST not implemented yet");
     }
-
-
 
     @Override
     public void writeTo(ByteBuffer buffer, Item<?> value) {
