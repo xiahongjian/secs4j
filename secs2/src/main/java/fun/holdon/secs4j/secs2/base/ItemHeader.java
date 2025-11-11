@@ -84,8 +84,4 @@ public class ItemHeader implements ToBytesAbility, WriteToByteBufferAbility {
     public int length() {
         return 1 + getFormatByte().getNumberOfLengthBytes();
     }
-
-    public int getByteCount() {
-        return 1 + formatByte.getNumberOfLengthBytes();
-    }
 }

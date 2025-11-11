@@ -64,8 +64,9 @@ public abstract class AbstractItem<T extends Serializable> implements Item<T> {
 
     @Override
     public int length() {
-        // TODO
-        return 0;
+        FormatCode formatCode = formatCode();
+        int bodyLength = calculateItemBodyLength(formatCode, getValues().size());
+        return header().length() + bodyLength;
     }
 
     @Override
